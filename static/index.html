@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPulse AI — Expense Intelligence</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #161920;
+      --surface-2: #1c202a;
+      --border: #252a36;
+      --border-hover: #363d4e;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .control {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .control:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      background: #222734;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #5558e6;
+      border-color: #5558e6;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .kpi-card.clickable:hover {
+      border-color: var(--border-hover);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quick Paste Section */
+    .ingest-card {
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    textarea.ingest-input {
+      width: 100%;
+      min-height: 78px;
+      resize: vertical;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea.ingest-input:focus {
+      border-color: var(--accent);
+    }
+
+    .ingest-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ingest-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .ingest-feedback.visible { display: block; }
+    .ingest-feedback.error { border-color: rgba(244, 63, 94, 0.45); background: var(--rose-soft); }
+
+    /* Analytics Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+    }
+
+    .bar-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .bar-nums {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill.ok { background: var(--green); }
+    .bar-fill.warn { background: var(--amber); }
+    .bar-fill.over { background: var(--rose); }
+
+    /* Inline budget form */
+    .budget-inline {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .budget-inline input {
+      width: 115px;
+    }
+
+    /* Transactions Table */
+    .table-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-toggle {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pill-toggle.active {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(37, 42, 54, 0.65);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.anomaly-row {
+      background: rgba(244, 63, 94, 0.04);
+    }
+
+    .amount-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .merchant-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .raw-snippet {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-cat {
+      background: var(--accent-soft);
+      color: #c7d2fe;
+      border-color: rgba(99, 102, 241, 0.35);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .badge-cat:hover {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: rgba(99, 102, 241, 0.7);
+    }
+
+    .badge-source {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-color: var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .badge-source.override {
+      background: var(--green-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-source.ai {
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+
+    .badge-anomaly {
+      background: var(--rose-soft);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
+      cursor: help;
+    }
+
+    .cat-select-inline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      border-left: 3px solid var(--green);
+      border-radius: 9px;
+      padding: 11px 15px;
+      font-size: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">FP</div>
+        <div>
+          <h1>FinPulse AI</h1>
+          <span>Hybrid expense intelligence, anomaly guard &amp; budget tracker</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <input id="monthPicker" class="control" type="month" aria-label="Select month" />
+        <button id="seedBtn" class="btn" type="button">Load Demo Data</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <span class="kpi-label">Monthly Spend</span>
+        <span class="kpi-value" id="kpiSpend">₹0.00</span>
+        <span class="kpi-sub" id="kpiSpendSub">0 transactions</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Budget Remaining</span>
+        <span class="kpi-value" id="kpiBudget">₹0.00</span>
+        <span class="kpi-sub" id="kpiBudgetSub">No budgets configured</span>
+      </div>
+      <div class="card kpi-card clickable" id="kpiAnomalyCard" title="Click to filter flagged anomalies">
+        <span class="kpi-label">Flagged Anomalies</span>
+        <span class="kpi-value" id="kpiAnomalies">0</span>
+        <span class="kpi-sub" id="kpiAnomaliesSub">Duplicates, spikes &amp; budget alerts</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Auto-Rule Accuracy</span>
+        <span class="kpi-value" id="kpiAccuracy">100%</span>
+        <span class="kpi-sub" id="kpiAccuracySub">0 rule · 0 override · 0 AI</span>
+      </div>
+    </section>
+
+    <!-- Quick Paste Ingestion -->
+    <section class="card ingest-card">
+      <div class="card-header">
+        <h2 class="card-title">Quick-Paste Transaction Parser</h2>
+        <div class="chips">
+          <button class="chip" type="button" data-sample="Rs. 485.00 debited from A/c XX1234 on 11-12-2026 to VPA swiggy@icici (UPI Ref 882190).">UPI Food SMS</button>
+          <button class="chip" type="button" data-sample="INR 1,899.00 spent on HDFC Card xx4567 at AMAZON IN on 11-12-2026.">Card Shopping</button>
+          <button class="chip" type="button" data-sample="Paid Rs 750 to Kaveri Crafts Studio via UPI on 11-12-2026.">Ambiguous Vendor</button>
+          <button class="chip" type="button" data-sample="2026-12-11,Uber India,320.00,UPI,INR" data-csv="true">CSV Row</button>
+        </div>
+      </div>
+
+      <textarea
+        id="rawInput"
+        class="ingest-input"
+        placeholder="Paste raw UPI/bank SMS, receipt lines, or CSV rows (one per line for batch ingestion)... Ctrl+Enter to ingest"
+      ></textarea>
+
+      <div class="ingest-footer">
+        <div class="live-preview" id="livePreview">
+          <span>Waiting for input — deterministic rules run locally with optional LLM fallback.</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <label class="toggle-label">
+            <input type="checkbox" id="csvToggle" />
+            CSV mode
+          </label>
+          <button id="parseBtn" class="btn btn-primary" type="button">Parse &amp; Ingest</button>
+        </div>
+      </div>
+
+      <div id="ingestFeedback" class="ingest-feedback"></div>
+    </section>
+
+    <!-- Breakdown & Budgets -->
+    <section class="analytics-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Category Breakdown</h2>
+          <span class="kpi-sub" id="breakdownMeta"></span>
+        </div>
+        <div id="categoryBreakdown" class="bar-list">
+          <div class="empty-state">No expenses recorded for this month yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Monthly Budgets</h2>
+          <span class="kpi-sub">Alerts at 90% &amp; 100%</span>
+        </div>
+        <form id="budgetForm" class="budget-inline">
+          <select id="budgetCategory" class="control" aria-label="Budget category"></select>
+          <input
+            id="budgetLimit"
+            class="control"
+            type="number"
+            min="1"
+            step="any"
+            placeholder="Limit (₹)"
+            required
+          />
+          <button class="btn" type="submit">Save Budget</button>
+        </form>
+        <div id="budgetBars" class="bar-list">
+          <div class="empty-state">Set a category budget or click "Load Demo Data".</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Transactions</h2>
+          <span class="kpi-sub">Click any category badge to re-classify and teach the rule engine</span>
+        </div>
+        <div class="table-controls">
+          <select id="categoryFilter" class="control" aria-label="Filter by category">
+            <option value="">All Categories</option>
+          </select>
+          <button id="anomalyFilterBtn" class="pill-toggle" type="button">Anomalies Only</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Merchant</th>
+              <th>Category</th>
+              <th>Mode</th>
+              <th>Source</th>
+              <th>Flags</th>
+              <th style="text-align:right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="txBody">
+            <tr><td colspan="7" class="empty-state">Loading transactions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CATEGORIES = [
+      "FOOD_DINING",
+      "GROCERIES",
+      "TRANSPORT",
+      "SHOPPING",
+      "UTILITIES",
+      "SUBSCRIPTIONS",
+      "HEALTH",
+      "TRAVEL",
+      "ENTERTAINMENT",
+      "EDUCATION",
+      "OTHER",
+    ];
+
+    const state = {
+      month: new Date().toISOString().slice(0, 7),
+      categoryFilter: "",
+      anomaliesOnly: false,
+      editingId: null,
+    };
+
+    const el = {
+      monthPicker: document.getElementById("monthPicker"),
+      seedBtn: document.getElementById("seedBtn"),
+      kpiSpend: document.getElementById("kpiSpend"),
+      kpiSpendSub: document.getElementById("kpiSpendSub"),
+      kpiBudget: document.getElementById("kpiBudget"),
+      kpiBudgetSub: document.getElementById("kpiBudgetSub"),
+      kpiAnomalies: document.getElementById("kpiAnomalies"),
+      kpiAnomaliesSub: document.getElementById("kpiAnomaliesSub"),
+      kpiAnomalyCard: document.getElementById("kpiAnomalyCard"),
+      kpiAccuracy: document.getElementById("kpiAccuracy"),
+      kpiAccuracySub: document.getElementById("kpiAccuracySub"),
+      rawInput: document.getElementById("rawInput"),
+      csvToggle: document.getElementById("csvToggle"),
+      parseBtn: document.getElementById("parseBtn"),
+      livePreview: document.getElementById("livePreview"),
+      ingestFeedback: document.getElementById("ingestFeedback"),
+      categoryBreakdown: document.getElementById("categoryBreakdown"),
+      breakdownMeta: document.getElementById("breakdownMeta"),
+      budgetForm: document.getElementById("budgetForm"),
+      budgetCategory: document.getElementById("budgetCategory"),
+      budgetLimit: document.getElementById("budgetLimit"),
+      budgetBars: document.getElementById("budgetBars"),
+      categoryFilter: document.getElementById("categoryFilter"),
+      anomalyFilterBtn: document.getElementById("anomalyFilterBtn"),
+      txBody: document.getElementById("txBody"),
+      toast: document.getElementById("toast"),
+    };
+
+    function formatMoney(amount, currency = "INR") {
+      const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : currency === "GBP" ? "£" : "₹";
+      const val = Number(amount || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      return `${symbol}${val}`;
+    }
+
+    function formatCategory(cat) {
+      return cat.replaceAll("_", " ");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove("show"), 3200);
+    }
+
+    function populateCategorySelects() {
+      for (const cat of CATEGORIES) {
+        const opt1 = new Option(formatCategory(cat), cat);
+        const opt2 = new Option(formatCategory(cat), cat);
+        el.categoryFilter.appendChild(opt1);
+        el.budgetCategory.appendChild(opt2);
+      }
+    }
+
+    // Lightweight live client preview while typing
+    function updateLivePreview() {
+      const text = el.rawInput.value.trim();
+      if (!text) {
+        el.livePreview.innerHTML = "<span>Waiting for input — deterministic rules run locally with optional LLM fallback.</span>";
+        return;
+      }
+      const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      const amtMatch = text.match(/(?:rs\.?|inr|₹|\$|usd)\s*([\d,]+(?:\.\d{1,2})?)/i)
+        || text.match(/\b(\d+(?:\.\d{1,2})?)\b/);
+      const mode = /upi|vpa|gpay|phonepe|paytm|@/i.test(text)
+        ? "UPI"
+        : /card|visa|mastercard|rupay/i.test(text)
+        ? "Card"
+        : /net\s*banking|imps|neft/i.test(text)
+        ? "NetBanking"
+        : /cash/i.test(text)
+        ? "Cash"
+        : "Auto";
+      const amtText = amtMatch ? amtMatch[1] : "—";
+      el.livePreview.innerHTML = `
+        <span class="badge badge-source">${lines.length} line${lines.length > 1 ? "s" : ""}</span>
+        <span class="badge badge-source">Amt: ${escapeHtml(amtText)}</span>
+        <span class="badge badge-source">Mode: ${escapeHtml(mode)}</span>
+      `;
+    }
+
+    async function fetchJson(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    async function refreshDashboard() {
+      const params = new URLSearchParams({ month: state.month });
+      if (state.categoryFilter) params.set("category", state.categoryFilter);
+      if (state.anomaliesOnly) params.set("anomalies_only", "true");
+
+      const [summary, expenses] = await Promise.all([
+        fetchJson(`/api/summary?month=${encodeURIComponent(state.month)}`),
+        fetchJson(`/api/expenses?${params.toString()}`),
+      ]);
+
+      renderSummary(summary);
+      renderTransactions(expenses);
+    }
+
+    function renderSummary(summary) {
+      el.kpiSpend.textContent = formatMoney(summary.total_spent, summary.currency);
+      el.kpiSpendSub.textContent = `${summary.expense_count} transaction${summary.expense_count === 1 ? "" : "s"} in ${summary.month}`;
+
+      if (summary.total_budget_limit > 0) {
+        const rem = summary.total_budget_remaining;
+        el.kpiBudget.textContent = formatMoney(rem, summary.currency);
+        el.kpiBudget.style.color = rem < 0 ? "var(--rose)" : "var(--text)";
+        el.kpiBudgetSub.textContent = `${summary.overall_budget_utilization_pct.toFixed(1)}% of ${formatMoney(summary.total_budget_limit, summary.currency)} used`;
+      } else {
+        el.kpiBudget.textContent = "—";
+        el.kpiBudget.style.color = "var(--text)";
+        el.kpiBudgetSub.textContent = "No budgets configured";
+      }
+
+      el.kpiAnomalies.textContent = String(summary.anomaly_count);
+      el.kpiAnomalies.style.color = summary.anomaly_count > 0 ? "var(--rose)" : "var(--green)";
+      el.kpiAnomaliesSub.textContent = state.anomaliesOnly ? "Filter active (click to show all)" : "Click to filter flagged items";
+
+      el.kpiAccuracy.textContent = `${summary.auto_classified_pct}%`;
+      const src = summary.classification_sources || {};
+      el.kpiAccuracySub.textContent = `${src.rule || 0} rule · ${src.user_override || 0} override · ${src.ai_fallback || 0} AI`;
+
+      // Category breakdown
+      const entries = Object.entries(summary.category_totals || {});
+      el.breakdownMeta.textContent = `${entries.length} active categories`;
+      if (!entries.length) {
+        el.categoryBreakdown.innerHTML = `<div class="empty-state">No expenses recorded for ${escapeHtml(summary.month)}.</div>`;
+      } else {
+        const maxVal = Math.max(...entries.map(([, v]) => v), 1);
+        el.categoryBreakdown.innerHTML = entries
+          .map(([cat, total]) => {
+            const pctOfTotal = summary.total_spent > 0 ? ((total / summary.total_spent) * 100).toFixed(1) : "0.0";
+            const widthPct = Math.max(4, (total / maxVal) * 100).toFixed(1);
+            return `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span class="bar-name">${escapeHtml(formatCategory(cat))}</span>
+                  <span class="bar-nums">${formatMoney(total, summary.currency)} (${pctOfTotal}%)</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${widthPct}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Budget progress bars
+      const budgeted = Object.values(summary.budget_status || {}).filter((b) => b.budget_limit !== null);
+      if (!budgeted.length) {
+        el.budgetBars.innerHTML = `<div class="empty-state">No budgets set yet. Add one above or load demo data.</div>`;
+      } else {
+        budgeted.sort((a, b) => (b.utilization_pct || 0) - (a.utilization_pct || 0));
+        el.budgetBars.innerHTML = budgeted
+          .map((b) => {
+            const util = b.utilization_pct || 0;
+            const fillCls = util >= 100 ? "over" : util >= 90 ? "warn" : "ok";
+            const widthPct = Math.min(100, util).toFixed(1);
+            return `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span class="bar-name">${escapeHtml(formatCategory(b.category))}</span>
+                  <span class="bar-nums">${formatMoney(b.spent)} / ${formatMoney(b.budget_limit)} (${util.toFixed(0)}%)</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill ${fillCls}" style="width:${widthPct}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function renderTransactions(expenses) {
+      if (!expenses.length) {
+        el.txBody.innerHTML = `<tr><td colspan="7" class="empty-state">No matching transactions for ${escapeHtml(state.month)}.</td></tr>`;
+        return;
+      }
+
+      el.txBody.innerHTML = expenses
+        .map((exp) => {
+          const srcCls = exp.classification_source === "user_override"
+            ? "override"
+            : exp.classification_source === "ai_fallback"
+            ? "ai"
+            : "";
+          const srcLabel = `${exp.classification_source === "user_override" ? "override" : exp.classification_source === "ai_fallback" ? "ai" : "rule"} ${Math.round(exp.confidence * 100)}%`;
+
+          const catCell = state.editingId === exp.id
+            ? `<select class="cat-select-inline" data-edit-id="${escapeHtml(exp.id)}">
+                ${CATEGORIES.map((c) => `<option value="${c}" ${c === exp.category ? "selected" : ""}>${escapeHtml(formatCategory(c))}</option>`).join("")}
+               </select>`
+            : `<button class="badge badge-cat" type="button" data-cat-btn="${escapeHtml(exp.id)}" title="Click to re-classify">${escapeHtml(formatCategory(exp.category))}</button>`;
+
+          const anomalyBadge = exp.is_anomaly
+            ? `<span class="badge badge-anomaly" title="${escapeHtml(exp.anomaly_reason || "Flagged anomaly")}">Flagged</span>`
+            : `<span style="color:var(--text-dim); font-size:12px;">Clean</span>`;
+
+          return `
+            <tr class="${exp.is_anomaly ? "anomaly-row" : ""}">
+              <td style="white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--text-muted);">${escapeHtml(exp.date)}</td>
+              <td>
+                <div class="merchant-name">${escapeHtml(exp.merchant)}</div>
+                ${exp.raw_text ? `<div class="raw-snippet" title="${escapeHtml(exp.raw_text)}">${escapeHtml(exp.raw_text)}</div>` : ""}
+              </td>
+              <td>${catCell}</td>
+              <td style="color:var(--text-muted);">${escapeHtml(exp.payment_mode)}</td>
+              <td><span class="badge badge-source ${srcCls}">${escapeHtml(srcLabel)}</span></td>
+              <td>${anomalyBadge}</td>
+              <td class="amount-cell">${formatMoney(exp.amount, exp.currency)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      if (state.editingId) {
+        const activeSelect = el.txBody.querySelector(`[data-edit-id="${CSS.escape(state.editingId)}"]`);
+        if (activeSelect) activeSelect.focus();
+      }
+    }
+
+    async function handleParse() {
+      const rawText = el.rawInput.value.trim();
+      if (!rawText) return;
+      el.parseBtn.disabled = true;
+      el.parseBtn.textContent = "Parsing...";
+      el.ingestFeedback.className = "ingest-feedback";
+
+      try {
+        const res = await fetchJson("/api/expenses/parse", {
+          method: "POST",
+          body: JSON.stringify({
+            raw_text: rawText,
+            is_csv: el.csvToggle.checked,
+          }),
+        });
+
+        const summaryHtml = res.expenses
+          .map((item) => {
+            const rec = item.record;
+            const alertNote = item.anomaly.is_anomaly
+              ? ` · <strong style="color:#fda4af;">Anomaly: ${escapeHtml(item.anomaly.anomaly_reason)}</strong>`
+              : "";
+            return `<div>Ingested <strong>${escapeHtml(rec.merchant)}</strong> (${formatMoney(rec.amount, rec.currency)}) → <span class="badge badge-source">${escapeHtml(formatCategory(rec.category))}</span> <span style="color:var(--text-muted);">[${escapeHtml(item.extraction_source)} · ${item.latency_ms.toFixed(1)} ms]</span>${alertNote}</div>`;
+          })
+          .join("");
+
+        el.ingestFeedback.innerHTML = summaryHtml;
+        el.ingestFeedback.className = "ingest-feedback visible";
+        el.rawInput.value = "";
+        updateLivePreview();
+
+        // Jump month picker to the first ingested transaction's month if different
+        if (res.expenses.length > 0) {
+          const firstMonth = res.expenses[0].record.date.slice(0, 7);
+          if (firstMonth !== state.month) {
+            state.month = firstMonth;
+            el.monthPicker.value = firstMonth;
+          }
+        }
+        await refreshDashboard();
+      } catch (err) {
+        el.ingestFeedback.textContent = err.message;
+        el.ingestFeedback.className = "ingest-feedback visible error";
+      } finally {
+        el.parseBtn.disabled = false;
+        el.parseBtn.textContent = "Parse & Ingest";
+      }
+    }
+
+    async function handleCategoryChange(expenseId, newCategory) {
+      try {
+        const res = await fetchJson(`/api/expenses/${encodeURIComponent(expenseId)}/category`, {
+          method: "PATCH",
+          body: JSON.stringify({ category: newCategory, save_override: true }),
+        });
+        state.editingId = null;
+        showToast(`Learned override: ${res.expense.merchant} → ${formatCategory(newCategory)}`);
+        await refreshDashboard();
+      } catch (err) {
+        showToast(`Error: ${err.message}`);
+      }
+    }
+
+    // Event wiring
+    el.monthPicker.value = state.month;
+    populateCategorySelects();
+
+    el.monthPicker.addEventListener("change", () => {
+      if (el.monthPicker.value) {
+        state.month = el.monthPicker.value;
+        refreshDashboard();
+      }
+    });
+
+    el.rawInput.addEventListener("input", updateLivePreview);
+    el.rawInput.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        handleParse();
+      }
+    });
+
+    el.parseBtn.addEventListener("click", handleParse);
+
+    document.querySelectorAll(".chip[data-sample]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        el.rawInput.value = btn.dataset.sample || "";
+        el.csvToggle.checked = btn.dataset.csv === "true";
+        updateLivePreview();
+        el.rawInput.focus();
+      });
+    });
+
+    el.categoryFilter.addEventListener("change", () => {
+      state.categoryFilter = el.categoryFilter.value;
+      refreshDashboard();
+    });
+
+    function toggleAnomalyFilter() {
+      state.anomaliesOnly = !state.anomaliesOnly;
+      el.anomalyFilterBtn.classList.toggle("active", state.anomaliesOnly);
+      refreshDashboard();
+    }
+
+    el.anomalyFilterBtn.addEventListener("click", toggleAnomalyFilter);
+    el.kpiAnomalyCard.addEventListener("click", toggleAnomalyFilter);
+
+    el.txBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat-btn]");
+      if (!btn) return;
+      state.editingId = btn.dataset.catBtn;
+      refreshDashboard();
+    });
+
+    el.txBody.addEventListener("change", (e) => {
+      const sel = e.target.closest("[data-edit-id]");
+      if (!sel) return;
+      handleCategoryChange(sel.dataset.editId, sel.value);
+    });
+
+    el.txBody.addEventListener("blur", (e) => {
+      if (e.target.matches("[data-edit-id]")) {
+        state.editingId = null;
+        refreshDashboard();
+      }
+    }, true);
+
+    el.budgetForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const category = el.budgetCategory.value;
+      const monthly_limit = Number(el.budgetLimit.value);
+      if (!monthly_limit || monthly_limit <= 0) return;
+
+      try {
+        await fetchJson("/api/budgets", {
+          method: "POST",
+          body: JSON.stringify({ category, monthly_limit, currency: "INR" }),
+        });
+        el.budgetLimit.value = "";
+        showToast(`Saved ${formatCategory(category)} budget: ${formatMoney(monthly_limit)}`);
+        await refreshDashboard();
+      } catch (err) {
+        showToast(`Error: ${err.message}`);
+      }
+    });
+
+    el.seedBtn.addEventListener("click", async () => {
+      el.seedBtn.disabled = true;
+      el.seedBtn.textContent = "Seeding...";
+      try {
+        const res = await fetchJson("/api/demo/seed", {
+          method: "POST",
+          body: JSON.stringify({ reset: true, month: state.month }),
+        });
+        showToast(`Loaded ${res.expenses_created} sample expenses & ${res.budgets_configured} budgets`);
+        await refreshDashboard();
+      } catch (err) {
+        showToast(`Seed error: ${err.message}`);
+      } finally {
+        el.seedBtn.disabled = false;
+        el.seedBtn.textContent = "Load Demo Data";
+      }
+    });
+
+    refreshDashboard().catch((err) => {
+      el.txBody.innerHTML = `<tr><td colspan="7" class="empty-state">Failed to load dashboard: ${escapeHtml(err.message)}</td></tr>`;
+    });
+  </script>
+</body>
+</html>
