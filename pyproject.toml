@@ -16,8 +16,14 @@ dependencies = [
     "pytest",
 ]
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+finpulse = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

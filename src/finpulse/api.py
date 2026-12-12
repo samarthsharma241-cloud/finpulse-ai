@@ -25,7 +25,21 @@ from finpulse.schemas import (
 )
 from finpulse.seed import seed_demo_data
 
-_STATIC_DIR = Path(__file__).resolve().parents[2] / "static"
+def _resolve_static_dir() -> Path:
+    """Locate static dashboard assets across editable, wheel, and CWD layouts."""
+    pkg_dir = Path(__file__).resolve().parent
+    candidates = (
+        pkg_dir / "static",
+        pkg_dir.parents[1] / "static",
+        Path.cwd() / "static",
+    )
+    for candidate in candidates:
+        if (candidate / "index.html").is_file():
+            return candidate
+    return candidates[0]
+
+
+_STATIC_DIR = _resolve_static_dir()
 
 _CSV_HEADER_HINTS = frozenset(
     {"date", "txn_date", "transaction_date", "merchant", "description", "narration", "payee", "amount", "debit"}
