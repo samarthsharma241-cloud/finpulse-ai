@@ -1,5 +1,7 @@
 # FinPulse AI
 
+**Live Demo:** https://finpulse-ai-1-eudb.onrender.com/
+
 An AI-powered personal & team expense intelligence system combining a sub-millisecond deterministic rule engine, optional LLM structured extraction fallback, human-in-the-loop merchant overrides, spend anomaly detection, and a dark-minimalist FastAPI dashboard.
 
 ## Architecture
